@@ -56,20 +56,25 @@ function SidebarProvider({
 
   const setOpen = React.useCallback(
     (value) => {
-      const openState = typeof value === 'function' ? value(openProp ?? openState) : value
+      const nextOpenState = typeof value === 'function' ? value(openProp ?? openState) : value
       if (setOpenProp) {
-        setOpenProp(openState)
+        setOpenProp(nextOpenState)
       } else {
-        setOpenState(openState)
+        setOpenState(nextOpenState)
       }
-      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+      document.cookie = `${SIDEBAR_COOKIE_NAME}=${nextOpenState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
     },
     [setOpenProp, openProp, openState],
   )
 
   const toggleSidebar = React.useCallback(() => {
+    if (isMobile) {
+      setOpenMobile((open) => !open)
+      return
+    }
+
     setOpen((open) => !open)
-  }, [setOpen])
+  }, [isMobile, setOpen, setOpenMobile])
 
   React.useEffect(() => {
     const handleKeyDown = (event) => {
@@ -204,7 +209,7 @@ function Sidebar({ side = 'left', variant = 'sidebar', collapsible = 'offcanvas'
       <div
         data-slot="sidebar-inner"
         className={cn(
-          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear group-data-[collapsible=icon]:w-(--sidebar-width-icon) md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',

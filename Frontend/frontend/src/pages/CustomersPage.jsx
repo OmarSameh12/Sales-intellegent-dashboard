@@ -34,14 +34,6 @@ const badgeVariant = {
   New: 'outline',
 }
 
-function renderSegment({ name }) {
-  return (
-    <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={600}>
-      {name}
-    </text>
-  )
-}
-
 export function CustomersPage() {
   const [query, setQuery] = useState('')
   const [segMetric, setSegMetric] = useState('customers')
@@ -165,8 +157,6 @@ export function CustomersPage() {
                   nameKey="name"
                   innerRadius={52}
                   outerRadius={88}
-                  label={renderSegment}
-                  labelLine={false}
                 >
                   {segmentData.map((seg) => (
                     <Cell key={seg.name} fill={SEGMENT_COLORS[seg.name]} />

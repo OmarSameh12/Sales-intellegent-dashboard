@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import { Download, Loader2, Moon, Sun, Upload } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ArrowLeft, Download, Loader2, Moon, Sun, Upload } from 'lucide-react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -38,6 +38,7 @@ const pageMeta = {
 
 export function SiteHeader() {
   const location = useLocation()
+  const navigate = useNavigate()
   const meta = pageMeta[location.pathname] ?? { group: 'Dashboard', title: 'Overview' }
 
   // Live "last upload" status (set by the Upload page, persisted locally).
@@ -100,7 +101,15 @@ export function SiteHeader() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem className="hidden md:block">
-              <span className="text-muted-foreground">{meta.group}</span>
+              <button
+                type="button"
+                aria-label="Go back"
+                title="Go back"
+                className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => navigate(-1)}
+              >
+                <ArrowLeft className="size-4" />
+              </button>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="hidden md:block" />
             <BreadcrumbItem>
